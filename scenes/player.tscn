@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://2vmdy1qyfylr" path="res://assets/_Idle.png" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bcxjn4adw532n" path="res://assets/_Run.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://0ahnfdhrdxa4" path="res://assets/_Jump.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://c51lscds63r5u" path="res://assets/_SlideFull.png" id="5_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
 atlas = ExtResource("1_g2els")
@@ -97,6 +98,22 @@ region = Rect2(960, 0, 120, 80)
 atlas = ExtResource("2_qhqgy")
 region = Rect2(1080, 0, 120, 80)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_31cv2"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(120, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt7fs"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(240, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(360, 0, 120, 80)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_l71n6"]
 animations = [{
 "frames": [{
@@ -182,22 +199,42 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31cv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf23h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt7fs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqfne")
+}],
+"loop": true,
+"name": &"slide",
+"speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ke2ow"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
 radius = 6.0
-height = 26.0
 
 [node name="player" type="CharacterBody2D" unique_id=1594024942]
+slide_on_ceiling = false
+floor_stop_on_slope = false
+floor_max_angle = 0.80285144
 script = ExtResource("1_dqkch")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984555393]
 position = Vector2(7, -21)
 sprite_frames = SubResource("SpriteFrames_l71n6")
-animation = &"idel"
+animation = &"slide"
 autoplay = "idel"
-frame_progress = 0.06315243
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1122923219]
-position = Vector2(2, 2)
-shape = SubResource("CapsuleShape2D_ke2ow")
+position = Vector2(2, 4)
+shape = SubResource("CapsuleShape2D_qlg0r")
