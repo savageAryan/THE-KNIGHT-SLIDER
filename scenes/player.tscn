@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bcxjn4adw532n" path="res://assets/_Run.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://0ahnfdhrdxa4" path="res://assets/_Jump.png" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://c51lscds63r5u" path="res://assets/_SlideFull.png" id="5_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://c84b7r8t36m6v" path="res://assets/_WallHang.png" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
 atlas = ExtResource("1_g2els")
@@ -216,12 +217,20 @@ animations = [{
 "loop": true,
 "name": &"slide",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_tuyoq")
+}],
+"loop": true,
+"name": &"slide_1",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
-radius = 6.0
+radius = 2.0
 
-[node name="player" type="CharacterBody2D" unique_id=1594024942]
+[node name="player" type="CharacterBody2D" unique_id=1594024942 groups=["player"]]
 slide_on_ceiling = false
 floor_stop_on_slope = false
 floor_max_angle = 0.80285144
@@ -230,11 +239,9 @@ script = ExtResource("1_dqkch")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984555393]
 position = Vector2(7, -21)
 sprite_frames = SubResource("SpriteFrames_l71n6")
-animation = &"slide"
+animation = &"idel"
 autoplay = "idel"
-frame = 3
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1122923219]
-position = Vector2(2, 4)
+position = Vector2(4, 2)
 shape = SubResource("CapsuleShape2D_qlg0r")
