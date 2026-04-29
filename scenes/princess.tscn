@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c055tn7e1i4vy"]
 
+[ext_resource type="Script" uid="uid://chre3domtvhsl" path="res://scripts/princess.gd" id="1_c2f3v"]
 [ext_resource type="Texture2D" uid="uid://5h4kvf67gmra" path="res://assets/princess/Princess-Idle_00.png" id="1_pqkng"]
 [ext_resource type="Texture2D" uid="uid://dwcy334fmxct2" path="res://assets/princess/Princess-Idle_01.png" id="2_c2f3v"]
 [ext_resource type="Texture2D" uid="uid://bfj1ohu42ya4m" path="res://assets/princess/Princess-Idle_02.png" id="3_01wk0"]
@@ -172,8 +173,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsslt"]
 size = Vector2(1017, 434)
 
-[node name="princess" type="CharacterBody2D" unique_id=148568256]
+[node name="princess" type="Area2D" unique_id=1445748385]
 scale = Vector2(0.2752477, 0.2752477)
+script = ExtResource("1_c2f3v")
 
 [node name="princess" type="AnimatedSprite2D" parent="." unique_id=534664232]
 sprite_frames = SubResource("SpriteFrames_jkabw")
@@ -185,3 +187,5 @@ flip_h = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73111600]
 position = Vector2(0.5, -2)
 shape = SubResource("RectangleShape2D_qsslt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

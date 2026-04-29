@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://be6debb3qj8xs"]
 
 [ext_resource type="Script" uid="uid://df4v7s07k67la" path="res://scripts/game_manager.gd" id="1_hwd4i"]
+[ext_resource type="AudioStream" uid="uid://bi6ks1ski2a23" path="res://assets/ncprime-noncopyright-music-pianos-295174.mp3" id="2_glms7"]
 
 [node name="GameManager" type="Node2D" unique_id=785210078]
 script = ExtResource("1_hwd4i")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=761769815]
+stream = ExtResource("2_glms7")
+autoplay = true

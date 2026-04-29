@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cvlucblxjkrny" path="res://scripts/coin.gd" id="1_i64fm"]
 [ext_resource type="Texture2D" uid="uid://c34urhdvxvcg0" path="res://assets/coin.png" id="1_rwqht"]
+[ext_resource type="AudioStream" uid="uid://b4jkduantlqmc" path="res://assets/dragon-studio-notification-sound-effect-372475.mp3" id="3_11l1o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rwqht"]
-radius = 14.3178215
+radius = 19.235384
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
 atlas = ExtResource("1_rwqht")
@@ -110,5 +111,8 @@ sprite_frames = SubResource("SpriteFrames_ls27i")
 animation = &"coin"
 autoplay = "coin"
 frame_progress = 0.6255775
+
+[node name="coincollect" type="AudioStreamPlayer" parent="." unique_id=1381839952]
+stream = ExtResource("3_11l1o")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

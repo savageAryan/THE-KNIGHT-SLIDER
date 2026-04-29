@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dw38lw0g5m62a"]
+
+[ext_resource type="Script" uid="uid://243dkkogh6gn" path="res://scripts/endwin.gd" id="1_dhle8"]
+[ext_resource type="FontFile" uid="uid://uw7xof84akit" path="res://assets/Inter_18pt-SemiBoldItalic.ttf" id="1_pgrtm"]
+
+[sub_resource type="Animation" id="Animation_pgrtm"]
+resource_name = "end"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dhle8"]
+_data = {
+&"end": SubResource("Animation_pgrtm")
+}
+
+[node name="Control" type="Control" unique_id=1166633269]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dhle8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=970435297]
+position = Vector2(937.4399, 717.11993)
+scale = Vector2(1.4399998, 1.4399998)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=322994943]
+modulate = Color(0, 0, 0, 0.6862745)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(40.32718, 32.12718)
+
+[node name="Label" type="Label" parent="." unique_id=374769480]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 488.0
+offset_right = 1450.0
+offset_bottom = 735.0
+scale = Vector2(1.0149186, 1.2917902)
+theme_override_colors/font_color = Color(0.6313726, 0.3254902, 0.06666667, 0.62352943)
+theme_override_colors/font_shadow_color = Color(0.59737295, 0.34818915, 0.4272832, 0)
+theme_override_colors/font_outline_color = Color(0.3422711, 0.17701778, 0.07911124, 1)
+theme_override_constants/line_spacing = 6
+theme_override_constants/paragraph_spacing = 4
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 19
+theme_override_fonts/font = ExtResource("1_pgrtm")
+theme_override_font_sizes/font_size = 67
+text = "THE PRINCESS FELL FOR YOU!!
+                    THE END!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1104949239]
+libraries/ = SubResource("AnimationLibrary_dhle8")
+
+[node name="Button" type="Button" parent="." unique_id=27751098]
+layout_mode = 0
+offset_left = 745.0
+offset_top = 798.0
+offset_right = 1138.0
+offset_bottom = 943.0
+theme_override_colors/font_color = Color(0.27899042, 0.278991, 0.2789906, 1)
+theme_override_colors/font_focus_color = Color(0.29072043, 0.29072073, 0.2907214, 1)
+theme_override_fonts/font = ExtResource("1_pgrtm")
+theme_override_font_sizes/font_size = 99
+text = "QUIT"
+
+[node name="Label2" type="Label" parent="." unique_id=1460113378]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 298.0
+offset_right = 1070.0
+offset_bottom = 412.0
+theme_override_colors/font_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+theme_override_fonts/font = ExtResource("1_pgrtm")
+theme_override_font_sizes/font_size = 93
+text = "SCORE:"
+
+[node name="score" type="Label" parent="." unique_id=627687886]
+layout_mode = 0
+offset_left = 939.0
+offset_top = 236.0
+offset_right = 1160.0
+offset_bottom = 445.0
+theme_override_fonts/font = ExtResource("1_pgrtm")
+theme_override_font_sizes/font_size = 169
+text = "dd"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
